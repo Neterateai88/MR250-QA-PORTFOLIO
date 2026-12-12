@@ -6,6 +6,38 @@ I’m Jamal Swans, pursuing opportunities in software quality and AI evaluation.
 
 Everything here is an original, synthetic demonstration created with Codex assistance for this portfolio. These examples are separate from commercial experience and make no employment or certification claims. No enterprise code or customer data is included.
 
+## Recruiter Highlights
+
+[![Quality checks](https://github.com/Neterateai88/MR250-QA-PORTFOLIO/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/Neterateai88/MR250-QA-PORTFOLIO/actions/workflows/qa.yml)
+
+Practical demonstrations of AI quality assurance, software testing, automation and digital product evaluation.
+
+| Quality metric | Recorded result |
+| --- | ---: |
+| Automated tests passed | 78/78 |
+| Vitest unit, regression and API tests | 58/58 |
+| Playwright desktop and emulated mobile Chromium tests | 20/20 |
+| Documented functional test cases | 26 |
+| Source line coverage (src/*.js) | 94.73% |
+| Failed tests / flaky browser tests | 0 / 0 |
+
+Metrics reflect the December 12, 2026 [local execution snapshot](reports/EXECUTION.md); the badge shows current CI status separately.
+
+### Core competencies
+
+- **AI quality assurance:** Response evaluation, accuracy, relevance, safety and critical-failure identification.
+- **QA automation:** Playwright browser automation, Vitest unit and regression testing.
+- **API testing:** Mock REST API validation and integration testing.
+- **Defect management:** Structured reports, severity, reproduction steps and expected versus actual behavior.
+- **Data annotation:** Classification, labeling consistency and evaluation rubrics.
+- **Quality governance:** Reproducible execution, transparent reporting and documented limitations.
+
+### Verification evidence
+
+[Quality checks](https://github.com/Neterateai88/MR250-QA-PORTFOLIO/actions) · [Execution report](reports/EXECUTION.md) · [AI evaluation framework](docs/AI-EVALUATION.md) · [Test plan](docs/TEST-PLAN.md) · [Defect reports](docs/DEFECTS.md)
+
+**Professional integrity:** Original synthetic demonstrations developed with Codex assistance. Test results reflect actual demonstration-suite execution, not commercial employment achievements, certifications or production reliability.
+
 ## Start here
 
 | Recruiter interest | Evidence |
