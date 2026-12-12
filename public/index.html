@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quality Desk | QA demonstration</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #17283e;
+        background: #eef3f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 900px;
+        margin: auto;
+        padding: 32px 20px;
+      }
+      header {
+        border-bottom: 3px solid #087b73;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 8px;
+      }
+      .eyebrow {
+        color: #08615b;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      section {
+        background: white;
+        border: 1px solid #c5d1dc;
+        border-radius: 12px;
+        padding: 24px;
+        margin: 20px 0;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin-top: 16px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        min-height: 48px;
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #62748a;
+        border-radius: 6px;
+        margin-top: 8px;
+      }
+      button {
+        background: #075f59;
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button:disabled {
+        opacity: 0.6;
+      }
+      :focus-visible {
+        outline: 3px solid #b14c00;
+        outline-offset: 3px;
+      }
+      li {
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      #message {
+        min-height: 24px;
+        font-weight: 650;
+      }
+      .note {
+        color: #42556c;
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 20px 12px;
+        }
+        section {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">MR250 / QUALITY LAB</p>
+        <h1>Quality Desk</h1>
+        <p>A synthetic support workflow for testing product quality.</p>
+      </header>
+      <p class="note">
+        Portfolio demonstration. Use fictional data only. Tickets reset when the
+        server restarts.
+      </p>
+      <section aria-labelledby="create-heading">
+        <h2 id="create-heading">Create a ticket</h2>
+        <form id="form">
+          <label for="title">Issue title</label
+          ><input
+            id="title"
+            name="title"
+            maxlength="100"
+            required
+            aria-describedby="title-help"
+          /><small id="title-help"
+            >1–100 characters. No personal information.</small
+          ><label for="category">Category</label
+          ><select id="category">
+            <option value="general">General</option>
+            <option value="billing">Billing</option>
+            <option value="technical">Technical</option></select
+          ><button type="submit" disabled>Submit ticket</button>
+        </form>
+        <p id="message" role="status" aria-live="polite">Loading tickets…</p>
+      </section>
+      <section aria-labelledby="queue-heading">
+        <h2 id="queue-heading">Ticket queue</h2>
+        <label for="filter">Filter by category</label
+        ><select id="filter">
+          <option value="all">All categories</option>
+          <option value="general">General</option>
+          <option value="billing">Billing</option>
+          <option value="technical">Technical</option>
+        </select>
+        <p id="empty">No tickets yet.</p>
+        <ul id="tickets"></ul>
+      </section>
+      <footer>Jamal Swans · AI QA &amp; software testing portfolio</footer>
+    </main>
+    <script type="module">
+      const form = document.querySelector("#form"),
+        message = document.querySelector("#message"),
+        button = form.querySelector("button"),
+        list = document.querySelector("#tickets"),
+        filter = document.querySelector("#filter");
+      let tickets = [];
+      function render() {
+        list.replaceChildren();
+        const visible = tickets.filter(
+          (t) => filter.value === "all" || t.category === filter.value,
+        );
+        document.querySelector("#empty").hidden = visible.length > 0;
+        document.querySelector("#empty").textContent = tickets.length
+          ? "No matching tickets."
+          : "No tickets yet.";
+        for (const t of visible) {
+          const li = document.createElement("li");
+          li.textContent = `#${t.id} · ${t.title} · ${t.category} · ${t.status}`;
+          list.append(li);
+        }
+      }
+      try {
+        const response = await fetch("/api/tickets");
+        if (!response.ok) throw Error();
+        tickets = (await response.json()).tickets;
+        render();
+        message.textContent = "";
+      } catch {
+        message.textContent = "Could not load tickets. Reload to retry.";
+      }
+      filter.addEventListener("change", render);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        message.textContent = "Submitting…";
+        try {
+          const response = await fetch("/api/tickets", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: form.title.value,
+              category: document.querySelector("#category").value,
+            }),
+          });
+          const data = await response.json();
+          if (!response.ok) throw Error(data.error || "Request failed");
+          tickets.push(data);
+          form.reset();
+          filter.value = "all";
+          render();
+          message.textContent = "Ticket created.";
+          form.title.focus();
+        } catch (error) {
+          message.textContent = `Unable to create ticket: ${error.message}`;
+        } finally {
+          button.disabled = false;
+        }
+      });
+      button.disabled = false;
+    </script>
+  </body>
+</html>

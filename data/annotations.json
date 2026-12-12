@@ -1,0 +1,12 @@
+[
+  {"id":"S01","text":"My invoice is missing","gold":"billing","reviewerA":"billing","reviewerB":"billing"},
+  {"id":"S02","text":"Please refund this demo charge","gold":"billing","reviewerA":"billing","reviewerB":"billing"},
+  {"id":"S03","text":"The app shows a login error","gold":"technical","reviewerA":"technical","reviewerB":"technical"},
+  {"id":"S04","text":"The preview will crash","gold":"technical","reviewerA":"technical","reviewerB":"technical"},
+  {"id":"S05","text":"Thanks for your help","gold":"general","reviewerA":"general","reviewerB":"general"},
+  {"id":"S06","text":"Invoice missing and login error","gold":"review","reviewerA":"billing","reviewerB":"review"},
+  {"id":"S07","text":"","gold":"review","reviewerA":"review","reviewerB":"review"},
+  {"id":"S08","text":"A terror story in the demo text","gold":"general","reviewerA":"general","reviewerB":"technical"},
+  {"id":"S09","text":"I was CHARGED twice","gold":"billing","reviewerA":"billing","reviewerB":"billing"},
+  {"id":"S10","text":"Where is the help page?","gold":"general","reviewerA":"general","reviewerB":"general"}
+]

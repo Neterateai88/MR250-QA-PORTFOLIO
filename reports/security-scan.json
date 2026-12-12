@@ -1,0 +1,6 @@
+{
+  "executedAt": "2026-12-12T22:22:50.827Z",
+  "scannedFiles": 27,
+  "findings": [],
+  "scope": "Source and documentation; excludes dependencies, Git metadata and generated raw artifacts. Pattern scan only; not proof of confidentiality."
+}

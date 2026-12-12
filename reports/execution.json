@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-12-12T22:22:39.391Z",
+  "environment": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "vitest": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0,
+    "pending": 0
+  },
+  "playwright": {
+    "passed": 20,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "projects": [
+      "desktop-chromium",
+      "mobile-chromium"
+    ]
+  },
+  "coverage": {
+    "lines": {
+      "total": 57,
+      "covered": 54,
+      "skipped": 0,
+      "pct": 94.73
+    },
+    "statements": {
+      "total": 61,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 95.08
+    },
+    "functions": {
+      "total": 11,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 90.9
+    },
+    "branches": {
+      "total": 66,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 95.45
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  }
+}
